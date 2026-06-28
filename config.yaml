@@ -1,0 +1,75 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                    OS SENTINEL                              ║
+# ║           Configuration File / Archivo de Configuración     ║
+# ╚══════════════════════════════════════════════════════════════╝
+
+# Application name (can be easily changed)
+app:
+  name: "OS Sentinel"
+  version: "1.0.0"
+  language: "es"  # es | en
+
+# Monitoring settings
+monitor:
+  refresh_interval: 2.0  # seconds between updates
+  history_points: 60     # data points to keep in memory for sparklines
+  
+# Thresholds for alerts
+thresholds:
+  cpu:
+    warning: 70
+    critical: 90
+  ram:
+    warning: 75
+    critical: 90
+  swap:
+    warning: 50
+    critical: 80
+  disk:
+    warning: 80
+    critical: 95
+  network:
+    warning: 80  # percentage of estimated max bandwidth
+    critical: 95
+
+# Simulation settings
+simulation:
+  default_algorithm: "round_robin"
+  time_quantum: 4        # for Round Robin
+  max_processes: 50       # max simulated processes
+  simulation_ticks: 100   # simulation duration in ticks
+
+# Audit settings  
+audit:
+  check_open_ports: true
+  check_large_files: true
+  check_temp_files: true
+  check_high_privilege: true
+  check_idle_services: true
+  temp_threshold_mb: 500
+  large_file_threshold_mb: 1000
+
+# AI Engine settings
+ai:
+  enabled: false
+  provider: "openai"  # openai | ollama | mock
+  model: "gpt-4o-mini"
+  api_key: ""  # Set via environment variable OS_SENTINEL_AI_KEY
+  base_url: ""  # For custom endpoints
+  max_tokens: 1024
+  temperature: 0.7
+
+# Reports
+reports:
+  output_dir: "./reports"
+  formats:
+    - "markdown"
+    - "html"
+
+# Database
+database:
+  path: "./os_sentinel.db"
+
+# UI Theme
+theme:
+  style: "dark"  # dark | light (only dark for now)
